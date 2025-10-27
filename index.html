@@ -1,0 +1,58 @@
+<div
+  style="
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+  "
+>
+  <canvas
+    id="canvas"
+    width="600"
+    height="600"
+    style="border: 1px solid"
+  ></canvas>
+</div>
+
+<script>
+  // @ts-check
+  let rainDrops = [];
+  const canvas = document.getElementById("canvas");
+  if (!(canvas instanceof HTMLCanvasElement)) throw new Error();
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error();
+
+  const loop = () => {
+    const newDropsCount = Math.ceil(Math.random() * 10);
+    for (const drop of rainDrops) {
+      if (drop.y === 399 && drop.x > 199 && drop.x <= 300) {
+        drop.x--;
+      } else if (drop.y === 399 && drop.x > 300 && drop.x <= 399) {
+        drop.x++;
+      } else {
+        drop.y++;
+      }
+    }
+
+    rainDrops = rainDrops.filter((drop) => drop.y < 600);
+
+    for (let d = 0; d < newDropsCount; d++) {
+      rainDrops.push({ x: Math.round(Math.random() * 600), y: 0 });
+    }
+
+    ctx.clearRect(0, 0, 600, 600);
+
+    ctx.fillStyle = "purple";
+    ctx.fillRect(200, 400, 200, 200);
+
+    for (const drop of rainDrops) {
+      ctx.fillStyle = "black";
+      ctx.fillRect(drop.x, drop.y, 1, 1);
+    }
+
+    requestAnimationFrame(loop)
+  };
+  requestAnimationFrame(loop)
+
+</script>
